@@ -161,8 +161,8 @@ export default function AboutPage() {
                 {/* Hero Image */}
                 <div className="relative aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden bg-slate-100">
                   <img
-                    src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=1200&q=85"
-                    alt="Animaux heureux et famille épanouie avec les produits de nutrition naturelle"
+                    src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1200&q=85"
+                    alt="Animaux heureux et en pleine forme avec Animal Market Only"
                     className="w-full h-full object-cover object-center transform hover:scale-103 transition-transform duration-700 ease-out"
                   />
                   

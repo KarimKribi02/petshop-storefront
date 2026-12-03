@@ -2,15 +2,20 @@
 
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import apiClient, { API_BASE_URL } from '@/lib/axios';
+import apiClient, { BACKEND_BASE_URL } from '@/lib/axios';
 import { useCustomerAuth } from '@/context/CustomerAuthContext';
 import { OAuthProviderKey } from '@/types';
 import { X, Loader2, AlertCircle, ShieldCheck } from 'lucide-react';
 
+interface ProviderEntry {
+  configured: boolean;
+  redirect_url?: string;
+}
+
 interface ProviderStatus {
-  google?: { configured: boolean };
-  facebook?: { configured: boolean };
-  apple?: { configured: boolean };
+  google?: ProviderEntry;
+  facebook?: ProviderEntry;
+  apple?: ProviderEntry;
 }
 
 interface SocialAuthButtonsProps {
@@ -47,6 +52,7 @@ export default function SocialAuthButtons({
   const { oauthDemoLogin } = useCustomerAuth();
 
   const [providers, setProviders] = useState<ProviderStatus>({});
+  const [providersLoaded, setProvidersLoaded] = useState(false);
   const [demoAllowed, setDemoAllowed] = useState(false);
   const [demoModalProvider, setDemoModalProvider] = useState<OAuthProviderKey | null>(null);
   const [demoName, setDemoName] = useState('');
@@ -65,17 +71,24 @@ export default function SocialAuthButtons({
       })
       .catch(() => {
         // fallback gracefully
+      })
+      .finally(() => {
+        setProvidersLoaded(true);
       });
   }, []);
 
   const handleProviderClick = (provider: OAuthProviderKey) => {
-    const isConfigured = Boolean(providers[provider]?.configured);
+    const providerInfo = providers[provider];
+    const isConfigured = Boolean(providerInfo?.configured);
+
     if (isConfigured) {
-      window.location.href = `${API_BASE_URL}/shop/auth/oauth/${provider}/redirect`;
+      const targetRedirect =
+        providerInfo?.redirect_url || `${BACKEND_BASE_URL}/auth/${provider}/redirect`;
+      window.location.href = targetRedirect;
       return;
     }
 
-    if (demoAllowed) {
+    if (providersLoaded && demoAllowed) {
       setDemoError('');
       setDemoName('');
       setDemoEmail('');
@@ -83,8 +96,13 @@ export default function SocialAuthButtons({
       return;
     }
 
+    if (!providersLoaded) {
+      window.location.href = `${BACKEND_BASE_URL}/auth/${provider}/redirect`;
+      return;
+    }
+
     onError?.(
-      `La connexion via ${PROVIDER_META[provider].label} n'est pas encore activée (clés OAuth manquantes).`
+      `La connexion via ${PROVIDER_META[provider].label} n'est pas encore activée (clés OAuth manquantes dans .env).`
     );
   };
 

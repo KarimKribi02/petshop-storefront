@@ -96,7 +96,7 @@ export default function ClientForgotPasswordPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f8fafc]">
-      <Header activePage="home" />
+      <Header activePage="auth" />
 
       <main className="flex-1 flex items-center justify-center px-4 py-10 sm:py-14">
         <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200/80 shadow-xl p-6 sm:p-8 space-y-6">

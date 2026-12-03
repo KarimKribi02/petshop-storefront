@@ -128,7 +128,10 @@ export interface ClientUser {
   phone?: string | null;
   city?: string | null;
   address?: string | null;
+  avatar?: string | null;
   avatar_url?: string | null;
+  provider_name?: OAuthProviderKey | string | null;
+  provider_id?: string | null;
   oauth_provider?: OAuthProviderKey | string | null;
   has_local_password?: boolean;
   roles?: string[];

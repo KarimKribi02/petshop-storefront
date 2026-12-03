@@ -249,7 +249,7 @@ function ClientAccountContent() {
   if (!isHydrated || exchangingOAuth || !customer) {
     return (
       <div className="min-h-screen flex flex-col bg-[#f8fafc]">
-        <Header activePage="home" />
+        <Header activePage="account" />
         <main className="flex-1 flex items-center justify-center p-8">
           <div className="flex items-center gap-3 text-slate-500 text-sm font-bold">
             <Loader2 className="w-5 h-5 animate-spin text-[#14532d]" />
@@ -395,16 +395,16 @@ function ClientAccountContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f8fafc]">
-      <Header activePage="home" />
+      <Header activePage="account" />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
         {/* Top Welcome Banner */}
         <div className="bg-gradient-to-r from-[#14532d] to-emerald-700 rounded-3xl p-5 sm:p-7 text-white shadow-lg mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-xl font-black shrink-0 overflow-hidden">
-              {customer.avatar_url ? (
+              {(customer.avatar || customer.avatar_url) ? (
                 <img
-                  src={customer.avatar_url}
+                  src={customer.avatar || customer.avatar_url || ''}
                   alt={customer.name}
                   className="w-full h-full object-cover"
                 />
@@ -423,9 +423,12 @@ function ClientAccountContent() {
               </div>
               <p className="text-xs sm:text-sm text-emerald-100 truncate mt-0.5">
                 {customer.email}
-                {customer.oauth_provider && (
+                {(customer.provider_name || customer.oauth_provider) && (
                   <span className="ml-2 text-emerald-200">
-                    • Connecté via {OAUTH_LABEL[customer.oauth_provider] || customer.oauth_provider}
+                    • Connecté via{' '}
+                    {OAUTH_LABEL[(customer.provider_name || customer.oauth_provider) as string] ||
+                      customer.provider_name ||
+                      customer.oauth_provider}
                   </span>
                 )}
               </p>

@@ -44,7 +44,7 @@ interface HeaderProps {
   onSelectCategory?: (categoryId: number | null) => void;
   onSearchSubmit?: (searchTerm: string) => void;
   settings?: StoreSettings | null;
-  activePage?: 'home' | 'products' | 'about' | 'contact' | 'track' | 'faqs' | 'blog';
+  activePage?: 'home' | 'products' | 'about' | 'contact' | 'track' | 'faqs' | 'blog' | 'account' | 'auth' | 'none';
 }
 
 export default function Header({
@@ -349,7 +349,19 @@ export default function Header({
                     style={{ maxHeight: '48px', maxWidth: '200px', objectFit: 'contain' }}
                   />
                 ) : (
-                  <div className="h-11 sm:h-13 w-28 sm:w-36 bg-slate-100 rounded-xl animate-pulse" />
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#14532d] text-white flex items-center justify-center shadow-sm shrink-0 group-hover:bg-[#0f3e21] transition-colors">
+                      <Store className="w-5 h-5" />
+                    </div>
+                    <div className="leading-tight">
+                      <span className="block text-sm sm:text-base font-black text-slate-900 tracking-tight uppercase">
+                        {storeName}
+                      </span>
+                      <span className="hidden sm:block text-[10px] font-bold text-emerald-700 tracking-wide uppercase">
+                        Animalerie Maroc
+                      </span>
+                    </div>
+                  </div>
                 )}
               </Link>
             </div>
@@ -597,107 +609,111 @@ export default function Header({
             </div>
 
             {/* Center: Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2 text-xs font-bold">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 text-xs font-bold whitespace-nowrap flex-nowrap">
               <Link
                 href="/"
                 onClick={() => handleSelectCategory(null)}
-                className={`px-3.5 py-1.5 rounded-full flex items-center gap-1.5 transition-colors ${
+                className={`px-2.5 xl:px-3.5 py-1.5 rounded-full flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                   activePage === 'home'
                     ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-extrabold shadow-xs'
                     : 'text-slate-700 hover:text-emerald-800 hover:bg-slate-50'
                 }`}
               >
-                <Home className="w-3.5 h-3.5 text-emerald-700" />
+                <Home className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                 <span>Accueil</span>
               </Link>
 
               <Link
                 href="/products"
                 onClick={() => handleSelectCategory(null)}
-                className={`px-3.5 py-1.5 rounded-full flex items-center gap-1.5 transition-colors ${
+                className={`px-2.5 xl:px-3.5 py-1.5 rounded-full flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                   activePage === 'products'
                     ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-extrabold shadow-xs'
                     : 'text-slate-700 hover:text-emerald-800 hover:bg-slate-50'
                 }`}
               >
-                <Store className="w-3.5 h-3.5 text-slate-400" />
+                <Store className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>Boutique</span>
               </Link>
 
               <a
                 href="/#marques"
-                className="px-3 py-1.5 rounded-lg text-slate-700 hover:text-emerald-800 hover:bg-slate-50 flex items-center gap-1.5 transition-colors"
+                className="px-2.5 xl:px-3 py-1.5 rounded-lg text-slate-700 hover:text-emerald-800 hover:bg-slate-50 flex items-center gap-1.5 transition-colors whitespace-nowrap"
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
-                <span>Nos Marques</span>
+                <ShieldCheck className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                <span>Marques</span>
               </a>
 
               <Link
                 href="/about"
-                className={`px-3.5 py-1.5 rounded-full flex items-center gap-1.5 transition-colors ${
+                className={`px-2.5 xl:px-3.5 py-1.5 rounded-full flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                   activePage === 'about'
                     ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-extrabold shadow-xs'
                     : 'text-slate-700 hover:text-emerald-800 hover:bg-slate-50'
                 }`}
               >
-                <Info className="w-3.5 h-3.5 text-emerald-700" />
+                <Info className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                 <span>À Propos</span>
               </Link>
 
               <Link
                 href="/blog"
-                className={`px-3.5 py-1.5 rounded-full flex items-center gap-1.5 transition-colors ${
+                className={`px-2.5 xl:px-3.5 py-1.5 rounded-full flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                   activePage === 'blog'
                     ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-extrabold shadow-xs'
                     : 'text-slate-700 hover:text-emerald-800 hover:bg-slate-50'
                 }`}
               >
-                <BookOpen className="w-3.5 h-3.5 text-slate-400" />
+                <BookOpen className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>Blog</span>
               </Link>
 
               <Link
                 href="/contact"
-                className={`px-3.5 py-1.5 rounded-full flex items-center gap-1.5 transition-colors ${
+                className={`px-2.5 xl:px-3.5 py-1.5 rounded-full flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                   activePage === 'contact'
                     ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-extrabold shadow-xs'
                     : 'text-slate-700 hover:text-emerald-800 hover:bg-slate-50'
                 }`}
               >
-                <Mail className="w-3.5 h-3.5 text-slate-400" />
+                <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>Contact</span>
               </Link>
 
               <a
                 href="/#faqs"
-                className="px-3 py-1.5 rounded-lg text-slate-700 hover:text-emerald-800 hover:bg-slate-50 flex items-center gap-1.5 transition-colors"
+                className="px-2.5 py-1.5 rounded-lg text-slate-700 hover:text-emerald-800 hover:bg-slate-50 flex items-center gap-1.5 transition-colors whitespace-nowrap"
               >
-                <BookOpen className="w-3.5 h-3.5 text-slate-400" />
+                <HelpCircle className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>FAQ</span>
               </a>
 
               <Link
                 href="/track"
-                className={`px-3.5 py-1.5 rounded-full flex items-center gap-1.5 transition-colors ${
+                className={`px-2.5 xl:px-3.5 py-1.5 rounded-full flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                   activePage === 'track'
                     ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-extrabold shadow-xs'
                     : 'text-slate-700 hover:text-emerald-800 hover:bg-slate-50'
                 }`}
               >
-                <Truck className="w-3.5 h-3.5 text-slate-400" />
+                <Truck className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>Suivi</span>
               </Link>
             </nav>
 
-            {/* Right: Quick-Action Icons */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* Right: Quick-Action Icons (hidden on mobile where top bar already renders Account + Cart) */}
+            <div className="hidden md:flex items-center gap-2 sm:gap-3 shrink-0">
               <Link
                 href={mounted && isAuthenticated ? '/account' : '/login'}
                 title={mounted && isAuthenticated ? 'Mon Compte Client' : 'Connexion / Inscription'}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-[#14532d] bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 transition-colors cursor-pointer"
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
+                  activePage === 'account' || activePage === 'auth'
+                    ? 'bg-emerald-50 text-[#14532d] border-emerald-300'
+                    : 'text-slate-700 hover:text-[#14532d] bg-slate-50 hover:bg-emerald-50 border-slate-200/80'
+                }`}
               >
-                <UserIcon className="w-4 h-4 text-[#14532d]" />
-                <span className="hidden sm:inline max-w-[110px] truncate">
+                <UserIcon className="w-4 h-4 text-[#14532d] shrink-0" />
+                <span className="hidden xl:inline max-w-[110px] truncate">
                   {mounted && isAuthenticated ? customer?.name?.split(' ')[0] || 'Mon Compte' : 'Connexion'}
                 </span>
               </Link>
@@ -724,6 +740,22 @@ export default function Header({
                   {mounted && isHydrated ? totalItems : 0}
                 </span>
               </button>
+            </div>
+
+            {/* Mobile Right quick wishlist trigger (no duplicate Account/Cart) */}
+            <div className="flex md:hidden items-center gap-2 shrink-0">
+              <Link
+                href="/wishlist"
+                title="Mes Favoris"
+                className="relative p-2 rounded-xl text-slate-700 hover:text-emerald-800 hover:bg-slate-100 transition-colors"
+              >
+                <Heart className="w-5 h-5" />
+                {mounted && isHydrated && totalWishlist > 0 && (
+                  <span className="absolute top-0.5 -right-0.5 bg-[#14532d] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">
+                    {totalWishlist}
+                  </span>
+                )}
+              </Link>
             </div>
 
           </div>
@@ -759,10 +791,10 @@ export default function Header({
             : '-translate-y-full opacity-0'
         }`}
       >
-        <div className="w-full max-w-[1500px] h-[60px] bg-white border border-[#e5e7eb] rounded-[12px] shadow-[0_3px_12px_rgba(0,0,0,0.05)] px-3.5 sm:px-5 flex items-center justify-between pointer-events-auto gap-2 sm:gap-4 lg:gap-6">
+        <div className="w-full max-w-[1500px] h-[60px] bg-white border border-[#e5e7eb] rounded-[12px] shadow-[0_3px_12px_rgba(0,0,0,0.05)] px-3 sm:px-4 flex items-center justify-between pointer-events-auto gap-2 xl:gap-4 overflow-visible">
           
           {/* Left Group: Logo + All Categories Button */}
-          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Mobile Menu Button on mobile */}
             <button
               type="button"
@@ -783,7 +815,14 @@ export default function Header({
                   style={{ maxHeight: '36px', maxWidth: '160px', objectFit: 'contain' }}
                 />
               ) : (
-                <div className="h-[34px] w-20 sm:w-24 bg-slate-100 rounded-lg animate-pulse" />
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-xl bg-[#14532d] text-white flex items-center justify-center shrink-0">
+                    <Store className="w-4 h-4" />
+                  </div>
+                  <span className="text-xs sm:text-sm font-black text-slate-900 tracking-tight uppercase max-w-[130px] truncate">
+                    {storeName}
+                  </span>
+                </div>
               )}
             </Link>
 
@@ -792,10 +831,11 @@ export default function Header({
               <button
                 type="button"
                 onClick={() => setCompactMegaMenuOpen(!compactMegaMenuOpen)}
-                className="h-[40px] bg-[#14532d] hover:bg-[#0f3e21] active:scale-98 text-white px-4 rounded-[10px] flex items-center gap-2 text-xs font-black uppercase tracking-wider transition-all shadow-xs cursor-pointer"
+                className="h-[38px] bg-[#14532d] hover:bg-[#0f3e21] active:scale-98 text-white px-3 xl:px-4 rounded-[10px] flex items-center gap-1.5 xl:gap-2 text-[11px] xl:text-xs font-black uppercase tracking-wider transition-all shadow-xs cursor-pointer whitespace-nowrap"
               >
-                <span>TOUTES LES CATÉGORIES</span>
-                <Menu className="w-4 h-4" />
+                <span className="hidden 2xl:inline">TOUTES LES CATÉGORIES</span>
+                <span className="2xl:hidden">CATÉGORIES</span>
+                <Menu className="w-4 h-4 shrink-0" />
               </button>
 
               {/* Compact Mega Menu Dropdown */}
@@ -864,107 +904,107 @@ export default function Header({
           </div>
 
           {/* Center Navigation Links (Single horizontal line, no wrapping) */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 text-[13px] font-semibold whitespace-nowrap flex-nowrap">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 text-xs font-semibold whitespace-nowrap flex-nowrap min-w-0">
             <Link
               href="/"
               onClick={() => handleSelectCategory(null)}
-              className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-colors ${
+              className={`px-2 xl:px-2.5 py-1.5 rounded-full flex items-center gap-1 transition-colors ${
                 activePage === 'home'
                   ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-bold shadow-xs'
                   : 'text-slate-700 hover:text-emerald-800 hover:bg-slate-50'
               }`}
             >
-              <Home className="w-3.5 h-3.5 text-emerald-700" />
+              <Home className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
               <span>Accueil</span>
             </Link>
 
             <Link
               href="/products"
               onClick={() => handleSelectCategory(null)}
-              className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-colors ${
+              className={`px-2 xl:px-2.5 py-1.5 rounded-full flex items-center gap-1 transition-colors ${
                 activePage === 'products'
                   ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-bold shadow-xs'
                   : 'text-slate-700 hover:text-emerald-800 hover:bg-slate-50'
               }`}
             >
-              <Store className="w-3.5 h-3.5 text-slate-400" />
+              <Store className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <span>Boutique</span>
             </Link>
 
             <a
               href="/#marques"
-              className="px-2.5 py-1.5 rounded-lg text-slate-700 hover:text-emerald-800 hover:bg-slate-50 flex items-center gap-1.5 transition-colors"
+              className="px-2 xl:px-2.5 py-1.5 rounded-lg text-slate-700 hover:text-emerald-800 hover:bg-slate-50 flex items-center gap-1 transition-colors"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
-              <span>Nos Marques</span>
+              <ShieldCheck className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <span>Marques</span>
             </a>
 
             <Link
               href="/about"
-              className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-colors ${
+              className={`px-2 xl:px-2.5 py-1.5 rounded-full flex items-center gap-1 transition-colors ${
                 activePage === 'about'
                   ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-bold shadow-xs'
                   : 'text-slate-700 hover:text-emerald-800 hover:bg-slate-50'
               }`}
             >
-              <Info className="w-3.5 h-3.5 text-emerald-700" />
+              <Info className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
               <span>À Propos</span>
             </Link>
 
             <Link
               href="/blog"
-              className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-colors ${
+              className={`px-2 xl:px-2.5 py-1.5 rounded-full flex items-center gap-1 transition-colors ${
                 activePage === 'blog'
                   ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-bold shadow-xs'
                   : 'text-slate-700 hover:text-emerald-800 hover:bg-slate-50'
               }`}
             >
-              <BookOpen className="w-3.5 h-3.5 text-slate-400" />
+              <BookOpen className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <span>Blog</span>
             </Link>
 
             <Link
               href="/contact"
-              className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-colors ${
+              className={`px-2 xl:px-2.5 py-1.5 rounded-full flex items-center gap-1 transition-colors ${
                 activePage === 'contact'
                   ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-bold shadow-xs'
                   : 'text-slate-700 hover:text-emerald-800 hover:bg-slate-50'
               }`}
             >
-              <Mail className="w-3.5 h-3.5 text-slate-400" />
+              <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <span>Contact</span>
             </Link>
 
             <a
               href="/#faqs"
-              className="px-2.5 py-1.5 rounded-lg text-slate-700 hover:text-emerald-800 hover:bg-slate-50 flex items-center gap-1.5 transition-colors"
+              className="hidden xl:flex px-2 py-1.5 rounded-lg text-slate-700 hover:text-emerald-800 hover:bg-slate-50 items-center gap-1 transition-colors"
             >
-              <BookOpen className="w-3.5 h-3.5 text-slate-400" />
+              <HelpCircle className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <span>FAQ</span>
             </a>
 
             <Link
               href="/track"
-              className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-colors ${
+              className={`px-2 xl:px-2.5 py-1.5 rounded-full flex items-center gap-1 transition-colors ${
                 activePage === 'track'
                   ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-bold shadow-xs'
                   : 'text-slate-700 hover:text-emerald-800 hover:bg-slate-50'
               }`}
             >
-              <Truck className="w-3.5 h-3.5 text-slate-400" />
+              <Truck className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <span>Suivi</span>
             </Link>
           </nav>
 
           {/* Right Group: Action Icons (Account + Wishlist + Cart) */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <Link
               href={mounted && isAuthenticated ? '/account' : '/login'}
               title={mounted && isAuthenticated ? 'Mon Compte Client' : 'Connexion'}
-              className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-emerald-800 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 p-2 xl:px-2.5 xl:py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-emerald-800 hover:bg-slate-100 transition-colors cursor-pointer"
             >
-              <UserIcon className="w-4 h-4 text-[#14532d]" />
-              <span className="hidden md:inline max-w-[90px] truncate">
+              <UserIcon className="w-4 h-4 text-[#14532d] shrink-0" />
+              <span className="hidden xl:inline max-w-[85px] truncate">
                 {mounted && isAuthenticated ? customer?.name?.split(' ')[0] || 'Compte' : 'Connexion'}
               </span>
             </Link>

@@ -1,6 +1,7 @@
 import axios from 'axios';
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
+export const BACKEND_BASE_URL = (process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000').replace(/\/$/, '');
 export const CLIENT_TOKEN_KEY = 'animalmarket_client_token';
 export const CLIENT_USER_KEY = 'animalmarket_client_user';
 

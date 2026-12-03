@@ -296,7 +296,7 @@ export default function HomePage() {
               </div>
 
               {/* Filters & Sorting */}
-              <div id="marques" className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+              <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
                 
                 {/* Reset Active Filters badge */}
                 {(selectedCategory !== null || selectedBrand !== null || searchTerm) && (
@@ -576,11 +576,11 @@ export default function HomePage() {
         href={`https://wa.me/${(settings?.phone_number || '+212600000000').replace(/[^0-9]/g, '')}?text=Bonjour,%20je%20souhaite%20commander%20pour%20mon%20animal`}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-30 flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white px-4 py-3 rounded-full shadow-xl shadow-emerald-950/20 active:scale-95 transition-all duration-200 cursor-pointer"
+        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-30 flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3 lg:px-4 lg:py-2.5 rounded-full shadow-lg shadow-emerald-950/20 active:scale-95 transition-all duration-200 cursor-pointer"
         aria-label="Contacter sur WhatsApp"
       >
         <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
-        <span className="text-xs font-black hidden sm:inline">Besoin d&apos;aide ? WhatsApp</span>
+        <span className="text-xs font-black hidden lg:inline">WhatsApp</span>
       </a>
 
       {/* Product Detail & Store Selector Modal */}

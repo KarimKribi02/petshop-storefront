@@ -131,9 +131,9 @@ export default function Footer({ settings = null }: FooterProps) {
             </p>
 
             <div className="pt-2 flex items-center gap-3">
-              {settings?.facebook_url && (
+              {(storeSettings?.facebook_url || settings?.facebook_url) && (
                 <a
-                  href={settings.facebook_url}
+                  href={storeSettings?.facebook_url || settings?.facebook_url || '#'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-8 h-8 rounded-xl bg-slate-800 hover:bg-emerald-800 text-slate-300 hover:text-white flex items-center justify-center transition-colors"
@@ -144,9 +144,9 @@ export default function Footer({ settings = null }: FooterProps) {
                   </svg>
                 </a>
               )}
-              {settings?.instagram_url && (
+              {(storeSettings?.instagram_url || settings?.instagram_url) && (
                 <a
-                  href={settings.instagram_url}
+                  href={storeSettings?.instagram_url || settings?.instagram_url || '#'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-8 h-8 rounded-xl bg-slate-800 hover:bg-emerald-800 text-slate-300 hover:text-white flex items-center justify-center transition-colors"
@@ -213,6 +213,11 @@ export default function Footer({ settings = null }: FooterProps) {
               <li>
                 <Link href="/contact" className="hover:text-emerald-400 transition-colors">
                   Service client & aide
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className="hover:text-emerald-400 transition-colors">
+                  Blog &amp; Conseils
                 </Link>
               </li>
               <li>
