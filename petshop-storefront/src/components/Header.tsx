@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
+import { useCustomerAuth } from '@/context/CustomerAuthContext';
 import { Category, Product, StoreSettings } from '@/types';
 import apiClient, { getMediaUrl } from '@/lib/axios';
 import { 
@@ -33,7 +34,8 @@ import {
   SlidersHorizontal,
   PackageCheck,
   ArrowRight,
-  Check
+  Check,
+  User as UserIcon
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -56,6 +58,7 @@ export default function Header({
   const router = useRouter();
   const { totalItems, totalPrice, openDrawer, isHydrated } = useCart();
   const { totalWishlist, openWishlist } = useWishlist();
+  const { customer, isAuthenticated } = useCustomerAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const [searchCategory, setSearchCategory] = useState<string>('');
   const [searchResults, setSearchResults] = useState<Product[]>([]);
@@ -492,8 +495,15 @@ export default function Header({
               )}
             </div>
 
-            {/* Mobile Right Icons (Cart quick trigger) */}
-            <div className="flex md:hidden items-center gap-2">
+            {/* Mobile Right Icons (Account + Cart quick trigger) */}
+            <div className="flex md:hidden items-center gap-1.5">
+              <Link
+                href={mounted && isAuthenticated ? '/account' : '/login'}
+                className="p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
+                aria-label={mounted && isAuthenticated ? 'Mon compte' : 'Connexion'}
+              >
+                <UserIcon className="w-5 h-5" />
+              </Link>
               <button
                 type="button"
                 onClick={openDrawer}
@@ -680,7 +690,18 @@ export default function Header({
             </nav>
 
             {/* Right: Quick-Action Icons */}
-            <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+              <Link
+                href={mounted && isAuthenticated ? '/account' : '/login'}
+                title={mounted && isAuthenticated ? 'Mon Compte Client' : 'Connexion / Inscription'}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-[#14532d] bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 transition-colors cursor-pointer"
+              >
+                <UserIcon className="w-4 h-4 text-[#14532d]" />
+                <span className="hidden sm:inline max-w-[110px] truncate">
+                  {mounted && isAuthenticated ? customer?.name?.split(' ')[0] || 'Mon Compte' : 'Connexion'}
+                </span>
+              </Link>
+
               <Link
                 href="/wishlist"
                 title="Mes Favoris"
@@ -935,8 +956,19 @@ export default function Header({
             </Link>
           </nav>
 
-          {/* Right Group: Action Icons (Wishlist + Cart) */}
+          {/* Right Group: Action Icons (Account + Wishlist + Cart) */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <Link
+              href={mounted && isAuthenticated ? '/account' : '/login'}
+              title={mounted && isAuthenticated ? 'Mon Compte Client' : 'Connexion'}
+              className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-emerald-800 hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              <UserIcon className="w-4 h-4 text-[#14532d]" />
+              <span className="hidden md:inline max-w-[90px] truncate">
+                {mounted && isAuthenticated ? customer?.name?.split(' ')[0] || 'Compte' : 'Connexion'}
+              </span>
+            </Link>
+
             <Link
               href="/wishlist"
               title="Mes Favoris"
@@ -1084,6 +1116,19 @@ export default function Header({
                 >
                   <Truck className="w-4 h-4 text-emerald-700" />
                   <span>Suivi de commande</span>
+                </Link>
+
+                <Link
+                  href={mounted && isAuthenticated ? '/account' : '/login'}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between px-3 py-2.5 rounded-xl transition-colors text-slate-700 hover:bg-emerald-50 hover:text-emerald-800"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <UserIcon className="w-4 h-4 text-[#14532d]" />
+                    <span>
+                      {mounted && isAuthenticated ? `Mon Compte (${customer?.name})` : 'Connexion / Inscription'}
+                    </span>
+                  </div>
                 </Link>
 
                 <Link

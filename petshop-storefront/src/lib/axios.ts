@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
+export const CLIENT_TOKEN_KEY = 'animalmarket_client_token';
+export const CLIENT_USER_KEY = 'animalmarket_client_user';
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -10,6 +12,17 @@ export const apiClient = axios.create({
     'Content-Type': 'application/json',
     'X-Requested-With': 'XMLHttpRequest',
   },
+});
+
+// Attach client Bearer token automatically when logged in
+apiClient.interceptors.request.use((config) => {
+  if (typeof window !== 'undefined') {
+    const token = localStorage.getItem(CLIENT_TOKEN_KEY);
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+  }
+  return config;
 });
 
 // Interceptor for logging & graceful error handling
@@ -23,7 +36,12 @@ apiClient.interceptors.response.use(
     } else if (!error.response) {
       message = 'Impossible de contacter le serveur. Vérifiez votre connexion ou que le backend est lancé sur le port 8000.';
     } else {
+      const validationErrors = error.response?.data?.errors;
+      const firstValidationError = validationErrors
+        ? Object.values(validationErrors).flat()[0]
+        : null;
       message =
+        (typeof firstValidationError === 'string' && firstValidationError) ||
         error.response?.data?.message ||
         error.message ||
         'Une erreur de communication est survenue.';

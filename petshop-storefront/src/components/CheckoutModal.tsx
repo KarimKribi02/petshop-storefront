@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useCart } from '@/context/CartContext';
+import { useCustomerAuth } from '@/context/CustomerAuthContext';
 import apiClient from '@/lib/axios';
 import { Store } from '@/types';
 import {
@@ -63,6 +64,7 @@ export default function CheckoutModal() {
     currentStore,
     updateCartStore,
   } = useCart();
+  const { customer } = useCustomerAuth();
 
   const [stores, setStores] = useState<Store[]>(DEFAULT_STORES);
   const [selectedStoreId, setSelectedStoreId] = useState<number>(1);
@@ -79,6 +81,19 @@ export default function CheckoutModal() {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<any | null>(null);
+
+  // Pre-fill checkout fields from authenticated client profile
+  useEffect(() => {
+    if (isCheckoutOpen && customer) {
+      setFormData((prev) => ({
+        ...prev,
+        fullName: prev.fullName || customer.name || '',
+        phone: prev.phone || customer.phone || '',
+        city: prev.city || customer.city || 'Marrakech',
+        address: prev.address || customer.address || '',
+      }));
+    }
+  }, [isCheckoutOpen, customer]);
 
   // Lock body scroll when checkout popup is open
   useEffect(() => {

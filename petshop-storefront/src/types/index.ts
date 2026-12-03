@@ -118,3 +118,59 @@ export interface OrderResponse {
     order?: any;
   };
 }
+
+export type OAuthProviderKey = 'google' | 'facebook' | 'apple';
+
+export interface ClientUser {
+  id: number;
+  name: string;
+  email: string;
+  phone?: string | null;
+  city?: string | null;
+  address?: string | null;
+  avatar_url?: string | null;
+  oauth_provider?: OAuthProviderKey | string | null;
+  has_local_password?: boolean;
+  roles?: string[];
+  created_at?: string;
+}
+
+export interface ClientOrderItem {
+  id: number;
+  product_id: number;
+  title: string;
+  image?: string | null;
+  unit_type?: string;
+  quantity: number;
+  unit_price: number;
+  total: number;
+}
+
+export interface ClientOrder {
+  id: number;
+  reference: string;
+  status: string;
+  delivery_type: 'LIVRAISON' | 'PICKUP_STORE' | string;
+  payment_method?: string | null;
+  shipping_fee: number;
+  total_amount: number;
+  customer_name: string;
+  phone?: string | null;
+  city?: string | null;
+  address?: string | null;
+  notes?: string | null;
+  store?: Store | null;
+  created_at: string;
+  items: ClientOrderItem[];
+}
+
+export interface ClientDashboardData {
+  user: ClientUser;
+  stats: {
+    total_orders: number;
+    pending_orders: number;
+    completed_orders: number;
+    total_spent: number;
+  };
+  orders: ClientOrder[];
+}

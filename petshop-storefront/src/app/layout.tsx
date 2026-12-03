@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import { CartProvider } from '@/context/CartContext';
 import { WishlistProvider } from '@/context/WishlistContext';
+import { CustomerAuthProvider } from '@/context/CustomerAuthContext';
 import CartDrawer from '@/components/CartDrawer';
 import CheckoutModal from '@/components/CheckoutModal';
 import StoreConflictModal from '@/components/StoreConflictModal';
@@ -36,15 +37,17 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${inter.className} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-[#f8fafc] text-slate-900 selection:bg-emerald-200 selection:text-emerald-950">
-        <CartProvider>
-          <WishlistProvider>
-            {children}
-            <CartDrawer />
-            <CheckoutModal />
-            <StoreConflictModal />
-            <WishlistModal />
-          </WishlistProvider>
-        </CartProvider>
+        <CustomerAuthProvider>
+          <CartProvider>
+            <WishlistProvider>
+              {children}
+              <CartDrawer />
+              <CheckoutModal />
+              <StoreConflictModal />
+              <WishlistModal />
+            </WishlistProvider>
+          </CartProvider>
+        </CustomerAuthProvider>
       </body>
     </html>
   );
