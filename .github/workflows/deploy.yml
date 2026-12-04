@@ -19,7 +19,6 @@ jobs:
           port: ${{ secrets.SSH_PORT || 22 }}
           timeout: 60s
           command_timeout: 15m
-          script_stop: true
           script: |
             echo "=== 1. UPDATING GIT REPOSITORY ==="
             cd /var/www/petshop/petshop-storefront
